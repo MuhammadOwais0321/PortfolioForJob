@@ -577,12 +577,7 @@ const ThemeManager = {
         return null;
       }
     })();
-    Utils.setTheme(
-      saved ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"),
-    );
+    Utils.setTheme(saved || "dark");
   },
 };
 
