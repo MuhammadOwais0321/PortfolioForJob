@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Creative Developer Portfolio - Building digital experiences that matter"
+    />
+    <meta
+      name="keywords"
+      content="developer, portfolio, web development, designer, frontend"
+    />
+    <title>Muhammad Owais | Creative Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+      <div class="preloader-content">
+        <div class="preloader-logo">
+          <svg viewBox="0 0 100 100" class="preloader-svg">
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="preloader-circle-bg"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="2"
+              stroke-dasharray="283"
+              stroke-dashoffset="283"
+              class="preloader-circle"
+            />
+          </svg>
+          <span class="preloader-text">MO</span>
+        </div>
+        <div class="preloader-progress">
+          <div class="preloader-bar"></div>
+        </div>
+        <span class="preloader-percentage">0%</span>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">
+          <span class="logo-bracket">{</span>
+          <span class="logo-text">MO</span>
+          <span class="logo-bracket">}</span>
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-item">
+            <a href="#home" class="nav-link active" data-section="home"
+              ><span class="nav-number">01</span
+              ><span class="nav-label">Home</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link" data-section="about"
+              ><span class="nav-number">02</span
+              ><span class="nav-label">About</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link" data-section="skills"
+              ><span class="nav-number">03</span
+              ><span class="nav-label">Skills</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link" data-section="projects"
+              ><span class="nav-number">04</span
+              ><span class="nav-label">Work</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#experience" class="nav-link" data-section="experience"
+              ><span class="nav-number">05</span
+              ><span class="nav-label">Journey</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link" data-section="contact"
+              ><span class="nav-number">06</span
+              ><span class="nav-label">Contact</span></a
+            >
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle theme"
+          >
+            <span class="theme-icon sun-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            </span>
+            <span class="theme-icon moon-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span class="hamburger-line"></span
+            ><span class="hamburger-line"></span
+            ><span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO SECTION -->
+      <section id="home" class="hero-section">
+        <div class="hero-background">
+          <div class="hero-grid"></div>
+          <div class="hero-glow hero-glow-1"></div>
+          <div class="hero-glow hero-glow-2"></div>
+          <div class="hero-particles" id="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span
+            ><span class="badge-text">Available for Job</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="hero-name">
+              <span class="name-char" data-char="A">M</span
+              ><span class="name-char" data-char="l">u</span
+              ><span class="name-char" data-char="e">h</span
+              ><span class="name-char" data-char="x">a</span
+              ><span class="name-char" data-char="x">m</span
+              ><span class="name-char" data-char="x">m</span
+              ><span class="name-char" data-char="x">a</span
+              ><span class="name-char" data-char="x">d</span
+              ><span class="name-char name-space"> </span
+              ><span class="name-char" data-char="M">O</span
+              ><span class="name-char" data-char="M">w</span
+              ><span class="name-char" data-char="M">a</span
+              ><span class="name-char" data-char="M">i</span
+              ><span class="name-char" data-char="M">s</span>
+            </span>
+          </h1>
+          <div class="hero-role">
+            <span class="role-prefix">I build</span>
+            <div class="role-words" id="role-words">
+              <span class="role-word active">Digital Experiences</span>
+              <span class="role-word">Web Applications</span>
+              <span class="role-word">Beautiful Interfaces</span>
+              <span class="role-word">Creative Solutions</span>
+            </div>
+          </div>
+          <p class="hero-description">
+            A dedicated <strong>MERN Stack student</strong> with a near-complete
+            mastery of Frontend development (React, JavaScript, HTML/CSS). I am
+            actively expanding my skills into backend technologies to build
+            complete, end-to-end web applications — turning creative ideas into
+            functional digital realities.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary"
+              ><span class="btn-text">View My Work</span
+              ><span class="btn-icon"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" /></svg></span
+            ></a>
+            <a href="#contact" class="btn btn-outline"
+              ><span class="btn-text">Get In Touch</span></a
+            >
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-count="4">0</span
+              ><span class="stat-suffix">+</span
+              ><span class="stat-label">Technologies</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="2">0</span
+              ><span class="stat-suffix">+</span
+              ><span class="stat-label">Projects Built</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="6">0</span
+              ><span class="stat-suffix">+</span
+              ><span class="stat-label">Months Learning</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-scroll-indicator">
+          <span class="scroll-text"></span>
+          <div class="scroll-line"><div class="scroll-dot"></div></div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="about-section">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-tag">About Me</span>
+            <h2 class="section-title">
+              <span class="title-line">Mastering the</span
+              ><span class="title-line title-accent">MERN Universe</span>
+            </h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-image-wrapper reveal">
+              <div class="about-image">
+                <div class="image-placeholder">
+                  <svg viewBox="0 0 200 200" class="placeholder-svg">
+                    <circle
+                      cx="100"
+                      cy="70"
+                      r="35"
+                      fill="var(--surface-2)"
+                      stroke="var(--accent)"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M50 160 Q100 100 150 160"
+                      fill="var(--surface-2)"
+                      stroke="var(--accent)"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+                <div class="image-border"></div>
+                <div class="image-glow"></div>
+              </div>
+              <div class="about-experience-badge">
+                <span class="exp-number">MERN</span>
+                <span class="exp-text">Stack<br />Learner</span>
+              </div>
+            </div>
+            <div class="about-content reveal">
+              <h3 class="about-subtitle">
+                Building My Skills, One Project at a Time
+              </h3>
+              <p class="about-text">
+                I'm a dedicated <strong>MERN Stack student</strong> with a
+                strong command over
+                <strong>React, JavaScript, HTML, and CSS</strong>. I love
+                creating pixel-perfect, responsive web interfaces and am
+                currently expanding my expertise into backend development with
+                Node.js and MongoDB.
+              </p>
+              <p class="about-text">
+                For me, great development means writing
+                <strong>clean, reusable code</strong> and crafting
+                <strong>seamless user experiences</strong>. I'm constantly
+                learning, building mini-projects, and pushing myself to become a
+                better developer every single day.
+              </p>
+              <div class="about-tabs">
+                <button class="tab-btn active" data-tab="philosophy">
+                  Philosophy
+                </button>
+                <button class="tab-btn" data-tab="approach">Approach</button>
+                <button class="tab-btn" data-tab="values">Values</button>
+              </div>
+              <div class="tab-content active" id="tab-philosophy">
+                <p>
+                  I find deep satisfaction in perfectly aligning every pixel and
+                  structuring clean, reusable code. I'm driven by a clear
+                  vision: to evolve into a
+                  <strong>skilled developer</strong> who builds
+                  <strong>scalable, high-impact applications</strong> that solve
+                  real business problems. For me, coding is not just a skill —
+                  it's the foundation I'll use to create meaningful value in the
+                  tech world.
+                </p>
+              </div>
+              <div class="tab-content" id="tab-approach">
+                <p>
+                  My approach starts with
+                  <strong>understanding the design and functionality</strong>
+                  — I first review the design mockup, analyze what features are
+                  needed, and plan how everything will connect. When I start
+                  coding, I like to
+                  <strong>break components into small, reusable pieces</strong>
+                  so I don't have to write the same code twice. If I encounter a
+                  bug, my first step is always <strong>console.log</strong> to
+                  trace the issue. If I'm still stuck, I turn to AI tools and
+                  documentation for guidance — but I make sure I fully
+                  understand the solution before implementing it. For backend
+                  work, I take a <strong>step-by-step approach</strong>: first I
+                  fetch the API to understand its structure, then I build
+                  gradually, testing each small part before moving to the next.
+                </p>
+              </div>
+              <div class="tab-content" id="tab-values">
+                <p>
+                  For me, <strong>clean, simple, and readable code</strong> is
+                  non-negotiable. I believe variable names should be clear, the
+                  code should be easy for others to understand, and comments
+                  should be used wherever needed to explain the "why" behind the
+                  logic. When I hit a difficult bug, I step back, take a break,
+                  and come back with a fresh perspective — and if I'm still
+                  stuck, I use AI and documentation as learning tools. In a team
+                  environment, I value
+                  <strong>complete transparency and accountability</strong>
+                  above everything else. I believe even the team lead should own
+                  their mistakes and never blame juniors — growth happens when
+                  everyone is honest and supportive. I genuinely enjoy
+                  <strong>learning new technologies</strong> because it excites
+                  me, and yes — I also want to <strong>secure my future</strong>
+                  by becoming a skilled, reliable developer who can build
+                  products that truly matter.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="skills-section">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-tag">My Arsenal</span>
+            <h2 class="section-title">
+              <span class="title-line">Technologies</span
+              ><span class="title-line title-accent">& Expertise</span>
+            </h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card reveal" data-delay="0">
+              <div class="skill-icon">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="1.5"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3 class="skill-title">Frontend</h3>
+              <div class="skill-items">
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>React</span><span>80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="80"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>REST APIs (Fetch)</span><span>75%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="75"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Git / GitHub</span><span>70%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="70"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Tailwind CSS</span><span>80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="80"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-card reveal" data-delay="100">
+              <div class="skill-icon">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--accent-2)"
+                  stroke-width="1.5"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <h3 class="skill-title">Backend</h3>
+              <div class="skill-items">
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Node.js</span><span>75%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="75"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>JavaScript</span><span>85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="85"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>MongoDB</span><span>50%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="50"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Express.js</span><span>70%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="70"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card reveal" data-delay="300">
+              <div class="skill-icon">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--accent-4)"
+                  stroke-width="1.5"
+                >
+                  <polygon
+                    points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"
+                  />
+                  <line x1="12" y1="22" x2="12" y2="15.5" />
+                  <polyline points="22 8.5 12 15.5 2 8.5" />
+                </svg>
+              </div>
+              <h3 class="skill-title">Design to Code</h3>
+              <div class="skill-items">
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>css </span><span>85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="75"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Responsive Design</span><span>80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="80"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span>Flexbox / Grid</span><span>85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="85"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="skills-marquee reveal">
+            <div class="marquee-track" id="marquee-track">
+              <span class="marquee-item">HTML5</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">CSS3</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">JavaScript</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">React</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Node.js</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Git</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Tailwind</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Express</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">MongoDB</span>
+            </div>
+            <div class="marquee-track" id="marquee-track-2" aria-hidden="true">
+              <span class="marquee-item">HTML5</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">CSS3</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">JavaScript</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">React</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Node.js</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Git</span>
+              <span class="marquee-dot">•</span
+              ><span class="marquee-item">Tailwind</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">Express</span
+              ><span class="marquee-dot">•</span
+              ><span class="marquee-item">MongoDB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="projects-section">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-tag">Portfolio</span>
+            <h2 class="section-title">
+              <span class="title-line">Featured</span
+              ><span class="title-line title-accent">Projects</span>
+            </h2>
+          </div>
+
+          <div class="projects-grid">
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="background: none; padding: 0; overflow: hidden"
+                >
+                  <img
+                    src="./public/shop-with-fun.png"
+                    alt="Shop With Fun Screenshot"
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      display: block;
+                    "
+                  />
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://shop-with-fun.vercel.app/"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/Shop-With-fun.git"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">React / E-Commerce</span>
+                <h3 class="project-title">Shop With Fun</h3>
+                <p class="project-desc">
+                  A fully functional e-commerce platform built with
+                  <strong>React 19</strong>, <strong>Vite</strong>, and
+                  <strong>Tailwind CSS</strong>. Features include product
+                  catalog, <strong>Context API</strong> cart management, search
+                  &amp; category filters, and a <strong>checkout flow</strong>.
+                </p>
+                <div class="project-tech">
+                  <span>React 19</span><span>Tailwind</span
+                  ><span>Context API</span><span>React Router</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #0b1130 0%,
+                      #1f0e30 100%
+                    );
+                  "
+                >
+                  <span class="project-img-text">Backend API</span>
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/MuhammadOwais0321/01ServerAssignment"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/01ServerAssignment"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Backend / API</span>
+                <h3 class="project-title">Server Assignment (MVC API)</h3>
+                <p class="project-desc">
+                  A production-ready REST API built with the
+                  <strong>MVC architecture</strong>. Features include
+                  <strong>rate limiting</strong>, <strong>pagination</strong>,
+                  and structured CRUD operations using
+                  <strong>Node.js, Express, and MongoDB</strong>. Demonstrates
+                  clean separation of concerns with controllers, models, and
+                  routes.
+                </p>
+                <div class="project-tech">
+                  <span>Node.js</span><span>Express</span><span>MongoDB</span
+                  ><span>MVC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="background: none; padding: 0; overflow: hidden"
+                >
+                  <img
+                    src="./public/groceryStore.png"
+                    alt="FreshCart Screenshot"
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      display: block;
+                    "
+                  />
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://grocery-store-vmfv.vercel.app/"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/grocery-store"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Vanilla JS / UI</span>
+                <h3 class="project-title">FreshCart (Grocery Store)</h3>
+                <p class="project-desc">
+                  A fully responsive single-page e-commerce UI built with
+                  <strong>HTML, Tailwind CSS, and Vanilla JS</strong>. Features
+                  include login/signup with <strong>LocalStorage</strong>,
+                  dynamic product listing, search, cart, and order confirmation.
+                </p>
+                <div class="project-tech">
+                  <span>HTML</span><span>Tailwind</span><span>Vanilla JS</span
+                  ><span>LocalStorage</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="background: none; padding: 0; overflow: hidden"
+                >
+                  <img
+                    src="./public/fruits-factory.png"
+                    alt="FreshCart Screenshot"
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      display: block;
+                    "
+                  />
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://fruits-factory.vercel.app/"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/fruits-factory"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Vanilla JS / Performance</span>
+                <h3 class="project-title">Fruits Factory</h3>
+                <p class="project-desc">
+                  A high-performance fruit store frontend that handles
+                  <strong>1,000+ items</strong> with
+                  <strong>real-time search and filtering</strong>. Demonstrates
+                  advanced <strong>DOM manipulation</strong> and optimized
+                  rendering for large datasets.
+                </p>
+                <div class="project-tech">
+                  <span>Vanilla JS</span><span>DOM Manipulation</span
+                  ><span>Filtering</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="background: none; padding: 0; overflow: hidden"
+                >
+                  <img
+                    src="./public/food-Recipes.png"
+                    alt="FreshCart Screenshot"
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      display: block;
+                    "
+                  />
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://food-recipes-tan.vercel.app/"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/food-Recipes"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Vanilla JS / Api</span>
+                <h3 class="project-title">RecipeHub (Food Recipes)</h3>
+                <p class="project-desc">
+                  A recipe discovery application that integrates the
+                  <strong>Forkify API</strong>. Users can search for recipes,
+                  filter by category, and view detailed ingredients and cooking
+                  instructions in a <strong>modal</strong>.
+                </p>
+                <div class="project-tech">
+                  <span>Vanilla JS</span><span>API Integration</span
+                  ><span>Search &amp; Filter</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-category="web" data-delay="0">
+              <div class="project-image">
+                <div
+                  class="project-img-placeholder"
+                  style="background: none; padding: 0; overflow: hidden"
+                >
+                  <img
+                    src="./public/movie-guide-app.png"
+                    alt="FreshCart Screenshot"
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      display: block;
+                    "
+                  />
+                </div>
+                <div class="project-overlay">
+                  <div class="project-links">
+                    <a
+                      href="https://movie-guide-app-ivory.vercel.app/"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/MuhammadOwais0321/Movie-Guide-app"
+                      class="project-link"
+                      target="_blank"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <span class="project-tag">Vanilla JS / Api</span>
+                <h3 class="project-title">Movie Guide App</h3>
+                <p class="project-desc">
+                  A movie search application using the
+                  <strong>OMDB API</strong>. Users can search for any movie and
+                  view details like rating, plot, cast, and poster. Built with
+                  <strong>Vanilla JS</strong> and <strong>TypeScript</strong> to
+                  demonstrate API integration and dynamic DOM manipulation.
+                </p>
+                <div class="project-tech">
+                  <span>JavaScript</span><span>TypeScript</span
+                  ><span>API Integration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="projects-cta reveal">
+            <a
+              href="https://github.com/MuhammadOwais0321"
+              class="btn btn-primary"
+              ><span class="btn-text">View All Projects</span
+              ><span class="btn-icon"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- education SECTION -->
+      <section id="education" class="experience-section">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-tag">Education</span>
+            <h2 class="section-title">
+              <span class="title-line">My</span>
+              <span class="title-line title-accent">Learning Journey</span>
+            </h2>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="timeline-marker">
+                <div class="marker-dot"></div>
+                <div class="marker-line"></div>
+              </div>
+              <div class="timeline-content">
+                <span class="timeline-date">May 2026 - Present</span>
+                <h3 class="timeline-title">Phase 3: React & MERN Stack</h3>
+                <span class="timeline-company"
+                  >React · Node.js · Express · MongoDB</span
+                >
+                <p class="timeline-desc">
+                  <strong>Completed React</strong> with hooks, state management,
+                  and routing. Currently mastering backend development with
+                  <strong>Node.js, Express, and MongoDB</strong> — building REST
+                  APIs with MVC architecture, authentication, and pagination.
+                  Now working on full-stack projects to integrate React frontend
+                  with Node.js backend and complete the
+                  <strong>MERN Stack</strong>.
+                </p>
+                <div class="timeline-tags">
+                  <span>React</span><span>Node.js</span><span>Express</span
+                  ><span>MongoDB</span>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item reveal">
+              <div class="timeline-marker">
+                <div class="marker-dot"></div>
+                <div class="marker-line"></div>
+              </div>
+              <div class="timeline-content">
+                <span class="timeline-date">Jan 2026 - Apr 2026</span>
+                <h3 class="timeline-title">
+                  Phase 2: JavaScript & API Development
+                </h3>
+                <span class="timeline-company"
+                  >JavaScript (ES6+) · API Integration · Tailwind CSS</span
+                >
+                <p class="timeline-desc">
+                  Deepened my <strong>JavaScript</strong> skills with ES6+
+                  features, <strong>async/await, fetch API</strong>, and
+                  advanced API integration. Learned to handle complex data
+                  structures, error handling, and dynamic DOM manipulation. Also
+                  mastered <strong>Tailwind CSS</strong> for building responsive
+                  and modern UIs efficiently. Built multiple projects including
+                  weather apps, movie guides, and recipe finders with real API
+                  integration.
+                </p>
+                <div class="timeline-tags">
+                  <span>JavaScript (ES6+)</span><span>Fetch API</span
+                  ><span>Tailwind CSS</span><span>REST APIs</span>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item reveal">
+              <div class="timeline-marker">
+                <div class="marker-dot"></div>
+              </div>
+              <div class="timeline-content">
+                <span class="timeline-date">Oct 2025 - Dec 2025</span>
+                <h3 class="timeline-title">Phase 1: Fundamentals</h3>
+                <span class="timeline-company"
+                  >HTML · CSS · Bootstrap · Git</span
+                >
+                <p class="timeline-desc">
+                  Built a strong foundation in web development with
+                  <strong>HTML5, CSS3, Bootstrap</strong>, and version control
+                  with <strong>Git/GitHub</strong>. Learned to create responsive
+                  layouts, use CSS frameworks, and manage code with version
+                  control. Started building basic static websites.
+                </p>
+                <div class="timeline-tags">
+                  <span>HTML5</span><span>CSS3</span><span>Bootstrap</span
+                  ><span>Git</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="contact-section">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-tag">Get In Touch</span>
+            <h2 class="section-title">
+              <span class="title-line">Let's Build</span
+              ><span class="title-line title-accent">Together</span>
+            </h2>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <p class="contact-intro">
+                I am actively seeking opportunities to start my career as a
+                <strong>MERN Stack Developer</strong>. I'm passionate about
+                building scalable web applications and eager to contribute my
+                skills in
+                <strong>React, Node.js, and modern JavaScript</strong> to a
+                dynamic development team. Open to internships, entry-level
+                roles, and full-time positions.
+              </p>
+              <div class="contact-details">
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                      />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-label">Email</span
+                    ><a
+                      href="mailto:muhammadowaisattarikhan@gmail.com"
+                      class="contact-value"
+                      >muhammadowaisattarikhan@gmail.com</a
+                    >
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-label">Phone</span
+                    ><a href="tel:+923362257728" class="contact-value"
+                      >+92 336 2257728</a
+                    >
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                      />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-label">Location</span
+                    ><span class="contact-value"
+                      >Karachi, Pakistan (Open to Remote & On-site)</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="contact-social">
+                <a
+                  href="https://github.com/MuhammadOwais0321"
+                  class="social-link"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                    /></svg
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/muhammad-owais-memon-3b96b0335/"
+                  class="social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="#home" class="footer-logo"
+            ><span class="logo-bracket">{</span><span class="logo-text">OM</span
+            ><span class="logo-bracket">}</span></a
+          >
+          <p class="footer-tagline">
+            Building digital experiences that matter.
+          </p>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2026 Muhammad Owais. All rights reserved.
+          </p>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy</a
+            ><a href="#" class="footer-link">Terms</a
+            ><a href="#" class="footer-link">Credits</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
