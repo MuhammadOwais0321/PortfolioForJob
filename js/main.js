@@ -582,6 +582,52 @@ const ThemeManager = {
 };
 
 // ==========================================
+// PROJECT DUAL-REPO GIT MENU
+// ==========================================
+const ProjectGitMenus = {
+  init() {
+    const wrappers = document.querySelectorAll(".project-git-wrapper");
+    if (!wrappers.length) return;
+
+    const closeAll = () => {
+      wrappers.forEach((wrapper) => {
+        wrapper.classList.remove("open");
+        const btn = wrapper.querySelector(".project-git-toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        const card = wrapper.closest(".project-card");
+        if (card) card.classList.remove("menu-open");
+      });
+    };
+
+    wrappers.forEach((wrapper) => {
+      const btn = wrapper.querySelector(".project-git-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = wrapper.classList.contains("open");
+        closeAll();
+        if (!isOpen) {
+          wrapper.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          const card = wrapper.closest(".project-card");
+          if (card) card.classList.add("menu-open");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".project-git-wrapper")) {
+        closeAll();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
+  },
+};
+
+// ==========================================
 // INITIALIZATION
 // ==========================================
 function init() {
@@ -590,6 +636,7 @@ function init() {
   Navigation.init();
   AboutTabs.init();
   ProjectsFilter.init();
+  ProjectGitMenus.init();
   ContactForm.init();
   ScrollReveal.init();
   Cursor.init();

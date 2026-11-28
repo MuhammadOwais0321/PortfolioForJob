@@ -1526,8 +1526,15 @@ section {
   opacity: 0;
   transition: opacity var(--transition-medium);
 }
-.project-card:hover .project-overlay {
+.project-card:hover .project-overlay,
+.project-card.menu-open .project-overlay {
   opacity: 1;
+}
+.project-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 .project-link {
   width: 48px;
@@ -1538,12 +1545,73 @@ section {
   align-items: center;
   justify-content: center;
   color: #fff;
+  cursor: pointer;
   transition:
     transform var(--transition-spring),
     background var(--transition-fast);
 }
 .project-link:hover {
   transform: scale(1.15);
+  background: var(--accent-2);
+}
+.project-git-wrapper {
+  position: relative;
+}
+.project-git-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 165px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--border-radius-md);
+  padding: 5px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+.project-git-wrapper.open .project-git-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.project-git-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+.project-git-item:hover {
+  background: var(--surface-2);
+  color: var(--accent-2);
+}
+.git-item-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.git-item-dot--backend {
   background: var(--accent-2);
 }
 
