@@ -1,6 +1,5 @@
 /* ==========================================
-   MAIN.JS — Complete Portfolio Interactivity
-   FULLY FIXED — Zero Bugs — All Features
+   MAIN.JS — Portfolio Interactivity & Motion
    ========================================== */
 
 "use strict";
@@ -12,8 +11,6 @@ const DOM = {
   preloader: document.querySelector(".preloader"),
   preloaderPercentage: document.querySelector(".preloader-percentage"),
   preloaderBar: document.querySelector(".preloader-bar"),
-  cursor: document.querySelector(".cursor"),
-  cursorFollower: document.querySelector(".cursor-follower"),
   navbar: document.getElementById("navbar"),
   navMenu: document.getElementById("nav-menu"),
   hamburger: document.getElementById("hamburger"),
@@ -26,220 +23,90 @@ const DOM = {
   nameChars: document.querySelectorAll(".name-char"),
   tabBtns: document.querySelectorAll(".tab-btn"),
   tabContents: document.querySelectorAll(".tab-content"),
-  skillFills: document.querySelectorAll(".skill-fill"),
   filterBtns: document.querySelectorAll(".filter-btn"),
   projectCards: document.querySelectorAll(".project-card"),
-  contactForm: document.getElementById("contact-form"),
-  formSuccess: document.getElementById("form-success"),
-  revealElements: document.querySelectorAll(
-    ".reveal, .reveal-left, .reveal-right, .reveal-scale",
-  ),
+  revealElements: document.querySelectorAll(".reveal"),
+  spotlightCards: document.querySelectorAll(".spotlight-card"),
 };
 
 // ==========================================
-// UTILITY FUNCTIONS
+// UTILITIES
 // ==========================================
 const Utils = {
-  throttle(func, limit) {
+  prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  },
+
+  throttle(fn, limit) {
     let inThrottle;
     return function (...args) {
       if (!inThrottle) {
-        func.apply(this, args);
+        fn.apply(this, args);
         inThrottle = true;
         setTimeout(() => (inThrottle = false), limit);
       }
     };
   },
-  debounce(func, delay) {
-    let timeout;
+
+  debounce(fn, delay) {
+    let timer;
     return function (...args) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), delay);
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
     };
   },
-  random(min, max) {
-    return Math.random() * (max - min) + min;
-  },
-  randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  },
-  lerp(start, end, t) {
-    return start + (end - start) * t;
-  },
-  isInViewport(element, offset = 0) {
-    if (!element) return false;
-    const rect = element.getBoundingClientRect();
-    return rect.top <= window.innerHeight - offset && rect.bottom >= offset;
-  },
-  getTheme() {
-    return document.documentElement.getAttribute("data-theme") || "dark";
-  },
+
   setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     try {
       localStorage.setItem("portfolio-theme", theme);
-    } catch (e) {}
+    } catch (e) {
+      // Ignore storage errors in restricted contexts
+    }
   },
+
   toggleTheme() {
-    const current = Utils.getTheme();
-    const next = current === "dark" ? "light" : "dark";
-    Utils.setTheme(next);
-    return next;
+    const current =
+      document.documentElement.getAttribute("data-theme") || "dark";
+    this.setTheme(current === "dark" ? "light" : "dark");
   },
 };
 
 // ==========================================
-// PRELOADER SYSTEM — FULLY FIXED
+// PRELOADER SYSTEM
 // ==========================================
 const Preloader = {
-  progress: 0,
-  interval: null,
-  duration: 2000,
-  startTime: null,
-  completed: false,
-
   init() {
-    this.startTime = Date.now();
-    this.interval = setInterval(() => this.update(), 50);
-
-    // SAFETY: Force complete after 5 seconds
-    setTimeout(() => {
-      if (!this.completed) {
-        this.progress = 100;
-        if (DOM.preloaderPercentage)
-          DOM.preloaderPercentage.textContent = "100%";
-        if (DOM.preloaderBar) DOM.preloaderBar.style.width = "100%";
-        this.complete();
-      }
-    }, 5000);
-  },
-
-  update() {
-    if (this.completed) return;
-    const elapsed = Date.now() - this.startTime;
-    this.progress = Math.min(100, Math.floor((elapsed / this.duration) * 100));
-    if (DOM.preloaderPercentage)
-      DOM.preloaderPercentage.textContent = this.progress + "%";
-    if (DOM.preloaderBar) DOM.preloaderBar.style.width = this.progress + "%";
-    if (this.progress >= 100 || elapsed >= this.duration) {
-      this.progress = 100;
-      if (DOM.preloaderPercentage) DOM.preloaderPercentage.textContent = "100%";
-      if (DOM.preloaderBar) DOM.preloaderBar.style.width = "100%";
-      this.complete();
-    }
-  },
-
-  complete() {
-    if (this.completed) return;
-    this.completed = true;
-    if (this.interval) {
-      clearInterval(this.interval);
-      this.interval = null;
-    }
-    setTimeout(() => {
+    if (!DOM.preloader || Utils.prefersReducedMotion()) {
       if (DOM.preloader) DOM.preloader.classList.add("hidden");
       document.body.classList.remove("preloader-active");
-      setTimeout(() => {
-        Hero.initAfterLoad();
-        StatsCounter.checkVisibility();
-      }, 600);
-    }, 300);
-  },
-};
-
-// ==========================================
-// CUSTOM CURSOR SYSTEM
-// ==========================================
-const Cursor = {
-  mouseX: 0,
-  mouseY: 0,
-  followerX: 0,
-  followerY: 0,
-  isHovering: false,
-  isClicking: false,
-  isVisible: true,
-  rafId: null,
-
-  init() {
-    if (!DOM.cursor || !DOM.cursorFollower) {
-      document.body.style.cursor = "auto";
+      Hero.initAfterLoad();
       return;
     }
-    if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
-      this.disable();
-      return;
-    }
-    document.addEventListener("mousemove", (e) => this.onMouseMove(e));
-    document.addEventListener("mousedown", () => this.onMouseDown());
-    document.addEventListener("mouseup", () => this.onMouseUp());
-    document.addEventListener("mouseleave", () => this.onMouseLeave());
-    document.addEventListener("mouseenter", () => this.onMouseEnter());
-    this.addHoverListeners();
-    this.animate();
-  },
 
-  onMouseMove(e) {
-    this.mouseX = e.clientX;
-    this.mouseY = e.clientY;
-    this.isVisible = true;
-  },
-  onMouseDown() {
-    this.isClicking = true;
-    if (DOM.cursor) DOM.cursor.classList.add("cursor-click");
-    if (DOM.cursorFollower) DOM.cursorFollower.classList.add("cursor-click");
-  },
-  onMouseUp() {
-    this.isClicking = false;
-    if (DOM.cursor) DOM.cursor.classList.remove("cursor-click");
-    if (DOM.cursorFollower) DOM.cursorFollower.classList.remove("cursor-click");
-  },
-  onMouseLeave() {
-    this.isVisible = false;
-  },
-  onMouseEnter() {
-    this.isVisible = true;
-  },
-
-  addHoverListeners() {
-    const targets = document.querySelectorAll(
-      "a, button, input, textarea, .btn, .project-card, .skill-card, .social-link, .filter-btn, .tab-btn",
-    );
-    targets.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        this.isHovering = true;
-        if (DOM.cursor) DOM.cursor.classList.add("cursor-hover");
-        if (DOM.cursorFollower)
-          DOM.cursorFollower.classList.add("cursor-hover");
-      });
-      el.addEventListener("mouseleave", () => {
-        this.isHovering = false;
-        if (DOM.cursor) DOM.cursor.classList.remove("cursor-hover");
-        if (DOM.cursorFollower)
-          DOM.cursorFollower.classList.remove("cursor-hover");
-      });
-    });
-  },
-
-  animate() {
-    this.followerX = Utils.lerp(this.followerX, this.mouseX, 0.1);
-    this.followerY = Utils.lerp(this.followerY, this.mouseY, 0.1);
-    if (DOM.cursor) {
-      DOM.cursor.style.left = this.mouseX + "px";
-      DOM.cursor.style.top = this.mouseY + "px";
-      DOM.cursor.style.opacity = this.isVisible ? "1" : "0";
-    }
-    if (DOM.cursorFollower) {
-      DOM.cursorFollower.style.left = this.followerX + "px";
-      DOM.cursorFollower.style.top = this.followerY + "px";
-      DOM.cursorFollower.style.opacity = this.isVisible ? "1" : "0";
-    }
-    this.rafId = requestAnimationFrame(() => this.animate());
-  },
-
-  disable() {
-    if (DOM.cursor) DOM.cursor.style.display = "none";
-    if (DOM.cursorFollower) DOM.cursorFollower.style.display = "none";
-    document.body.style.cursor = "auto";
+    let progress = 0;
+    const circle = document.querySelector(".preloader-circle");
+    const interval = setInterval(() => {
+      progress += Math.random() * 22 + 16;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+        setTimeout(() => {
+          DOM.preloader.classList.add("hidden");
+          document.body.classList.remove("preloader-active");
+          Hero.initAfterLoad();
+        }, 180);
+      }
+      if (DOM.preloaderPercentage) {
+        DOM.preloaderPercentage.textContent = Math.floor(progress) + "%";
+      }
+      if (DOM.preloaderBar) {
+        DOM.preloaderBar.style.width = progress + "%";
+      }
+      if (circle) {
+        circle.style.strokeDashoffset = 283 - (283 * progress) / 100;
+      }
+    }, 55);
   },
 };
 
@@ -247,81 +114,116 @@ const Cursor = {
 // HERO SECTION ANIMATIONS
 // ==========================================
 const Hero = {
-  particles: [],
-  particleCount: 50,
-  animationId: null,
+  roleIndex: 0,
+  roleInterval: null,
 
   initAfterLoad() {
+    this.revealNameChars();
+    this.startRoleRotator();
     this.createParticles();
-    this.animateParticles();
+    StatsCounter.checkVisibility();
+  },
+
+  revealNameChars() {
+    DOM.nameChars.forEach((char, idx) => {
+      setTimeout(() => char.classList.add("revealed"), idx * 32);
+    });
+  },
+
+  startRoleRotator() {
+    if (!DOM.roleWords.length) return;
+    this.roleInterval = setInterval(() => {
+      const current = DOM.roleWords[this.roleIndex];
+      current.classList.remove("active");
+      current.classList.add("exit");
+
+      this.roleIndex = (this.roleIndex + 1) % DOM.roleWords.length;
+      const next = DOM.roleWords[this.roleIndex];
+      next.classList.remove("exit");
+      next.classList.add("active");
+
+      setTimeout(() => current.classList.remove("exit"), 480);
+    }, 2800);
   },
 
   createParticles() {
-    if (!DOM.heroParticles) return;
+    if (!DOM.heroParticles || Utils.prefersReducedMotion()) return;
+    const count = window.innerWidth < 768 ? 14 : 26;
     const fragment = document.createDocumentFragment();
-    for (let i = 0; i < this.particleCount; i++) {
-      const p = document.createElement("div");
-      p.classList.add("particle");
-      p.style.width = Utils.random(2, 6) + "px";
-      p.style.height = p.style.width;
-      p.style.left = Utils.random(0, 100) + "%";
-      p.style.animationDelay = Utils.random(0, 8) + "s";
-      p.style.animationDuration = Utils.random(8, 20) + "s";
-      p.style.opacity = Utils.random(0.1, 0.5);
-      this.particles.push({
-        element: p,
-        speed: Utils.random(0.2, 0.8),
-        amplitude: Utils.random(20, 60),
-        phase: Utils.random(0, Math.PI * 2),
-      });
-      fragment.appendChild(p);
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("div");
+      el.className = "hero-particle";
+      const size = Math.random() * 3 + 1.5;
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.left = Math.random() * 100 + "%";
+      el.style.top = Math.random() * 100 + "%";
+      el.style.animationDuration = Math.random() * 10 + 10 + "s";
+      el.style.animationDelay = Math.random() * 5 + "s";
+      fragment.appendChild(el);
     }
     DOM.heroParticles.appendChild(fragment);
-  },
-
-  animateParticles() {
-    const time = performance.now() * 0.001;
-    this.particles.forEach((p) => {
-      p.element.style.transform = `translateX(${Math.sin(time * p.speed + p.phase) * p.amplitude}px)`;
-    });
-    this.animationId = requestAnimationFrame(() => this.animateParticles());
-  },
-
-  destroy() {
-    if (this.animationId) cancelAnimationFrame(this.animationId);
-    if (DOM.heroParticles) DOM.heroParticles.innerHTML = "";
-    this.particles = [];
   },
 };
 
 // ==========================================
-// STATS COUNTER ANIMATION
+// STATS COUNTER
 // ==========================================
 const StatsCounter = {
-  hasAnimated: false,
+  animated: new Set(),
 
   checkVisibility() {
-    if (this.hasAnimated) return;
-    const statsSection = document.querySelector(".hero-stats");
-    if (!statsSection || !Utils.isInViewport(statsSection, 100)) return;
-    this.animate();
+    DOM.statNumbers.forEach((stat) => {
+      if (this.animated.has(stat)) return;
+      const rect = stat.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        this.animated.add(stat);
+        this.animateCount(stat);
+      }
+    });
   },
 
-  animate() {
-    if (this.hasAnimated) return;
-    this.hasAnimated = true;
-    DOM.statNumbers.forEach((stat) => {
-      const target = parseInt(stat.getAttribute("data-count"), 10);
-      if (!target || target <= 0) return;
-      const duration = 2000,
-        startTime = performance.now();
-      const update = (currentTime) => {
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-        stat.textContent = Math.round((1 - Math.pow(1 - progress, 3)) * target);
-        if (progress < 1) requestAnimationFrame(update);
-        else stat.textContent = target;
-      };
-      requestAnimationFrame(update);
+  animateCount(el) {
+    const target = parseInt(el.getAttribute("data-count"), 10);
+    if (isNaN(target)) return;
+    if (Utils.prefersReducedMotion()) {
+      el.textContent = target;
+      return;
+    }
+    const duration = 1100;
+    const start = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.floor(eased * target);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  },
+};
+
+// ==========================================
+// SPOTLIGHT CARD MOUSE TRACKING
+// ==========================================
+const SpotlightCards = {
+  init() {
+    if (
+      !DOM.spotlightCards.length ||
+      Utils.prefersReducedMotion() ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
+      return;
+    }
+
+    DOM.spotlightCards.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", e.clientX - rect.left + "px");
+        card.style.setProperty("--mouse-y", e.clientY - rect.top + "px");
+      });
     });
   },
 };
@@ -333,37 +235,37 @@ const ScrollReveal = {
   observer: null,
 
   init() {
-    if (!("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window) || Utils.prefersReducedMotion()) {
       DOM.revealElements.forEach((el) => el.classList.add("visible"));
       return;
     }
+
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const delay = entry.target.getAttribute("data-delay");
-            if (delay)
-              setTimeout(
-                () => entry.target.classList.add("visible"),
-                parseInt(delay, 10),
-              );
-            else entry.target.classList.add("visible");
-            if (entry.target.closest(".skills-section")) Skills.animateBars();
-            StatsCounter.checkVisibility();
-            this.observer.unobserve(entry.target);
+          if (!entry.isIntersecting) return;
+          const delay = entry.target.getAttribute("data-delay");
+          if (delay) {
+            setTimeout(
+              () => entry.target.classList.add("visible"),
+              parseInt(delay, 10),
+            );
+          } else {
+            entry.target.classList.add("visible");
           }
+          StatsCounter.checkVisibility();
+          this.observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" },
     );
+
     DOM.revealElements.forEach((el) => this.observer.observe(el));
   },
 
   refresh() {
     if (this.observer) this.observer.disconnect();
-    DOM.revealElements = document.querySelectorAll(
-      ".reveal, .reveal-left, .reveal-right, .reveal-scale",
-    );
+    DOM.revealElements = document.querySelectorAll(".reveal");
     this.init();
   },
 };
@@ -375,8 +277,10 @@ const Navigation = {
   isMenuOpen: false,
 
   init() {
-    if (DOM.hamburger)
+    if (DOM.hamburger) {
       DOM.hamburger.addEventListener("click", () => this.toggleMenu());
+    }
+
     DOM.navLinks.forEach((link) =>
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -388,39 +292,43 @@ const Navigation = {
             top:
               target.offsetTop -
               (DOM.navbar ? DOM.navbar.offsetHeight : 70) -
-              20,
+              16,
             behavior: "smooth",
           });
         }
         this.closeMenu();
       }),
     );
-    if (DOM.themeToggle)
+
+    if (DOM.themeToggle) {
       DOM.themeToggle.addEventListener("click", () => Utils.toggleTheme());
+    }
+
     const overlay = document.createElement("div");
     overlay.className = "nav-overlay";
     overlay.addEventListener("click", () => this.closeMenu());
     document.body.appendChild(overlay);
+
     window.addEventListener(
       "scroll",
       Utils.throttle(() => {
         if (DOM.navbar) {
-          if (window.scrollY > 50) DOM.navbar.classList.add("scrolled");
-          else DOM.navbar.classList.remove("scrolled");
+          DOM.navbar.classList.toggle("scrolled", window.scrollY > 40);
         }
         this.highlightSection();
-      }, 100),
+      }, 90),
     );
   },
 
   highlightSection() {
-    const sy = window.scrollY + 100;
+    const sy = window.scrollY + 120;
     DOM.sections.forEach((sec) => {
       if (sy >= sec.offsetTop && sy < sec.offsetTop + sec.offsetHeight) {
         DOM.navLinks.forEach((l) => {
-          l.classList.remove("active");
-          if (l.getAttribute("data-section") === sec.id)
-            l.classList.add("active");
+          l.classList.toggle(
+            "active",
+            l.getAttribute("data-section") === sec.id,
+          );
         });
       }
     });
@@ -435,6 +343,7 @@ const Navigation = {
     if (ov) ov.classList.toggle("active", this.isMenuOpen);
     document.body.style.overflow = this.isMenuOpen ? "hidden" : "";
   },
+
   closeMenu() {
     this.isMenuOpen = false;
     if (DOM.navMenu) DOM.navMenu.classList.remove("active");
@@ -464,32 +373,6 @@ const AboutTabs = {
 };
 
 // ==========================================
-// SKILLS BARS
-// ==========================================
-const Skills = {
-  hasAnimated: false,
-  animateBars() {
-    if (this.hasAnimated) return;
-    this.hasAnimated = true;
-    DOM.skillFills.forEach((fill, i) => {
-      const w = fill.getAttribute("data-width");
-      if (w)
-        setTimeout(() => {
-          fill.style.width = w + "%";
-          fill.style.transition = "width 1.2s cubic-bezier(0.16, 1, 0.3, 1)";
-        }, i * 150);
-    });
-  },
-  reset() {
-    this.hasAnimated = false;
-    DOM.skillFills.forEach((f) => {
-      f.style.width = "0%";
-      f.style.transition = "none";
-    });
-  },
-};
-
-// ==========================================
 // PROJECTS FILTER
 // ==========================================
 const ProjectsFilter = {
@@ -499,69 +382,15 @@ const ProjectsFilter = {
         const f = btn.getAttribute("data-filter");
         DOM.filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+
         DOM.projectCards.forEach((card) => {
           const cat = card.getAttribute("data-category") || "";
-          if (f === "all" || cat.includes(f))
-            card.classList.remove("filtered-out");
-          else card.classList.add("filtered-out");
+          const show = f === "all" || cat.includes(f);
+          card.classList.toggle("filtered-out", !show);
+          if (show) card.classList.add("visible");
         });
       }),
     );
-  },
-};
-
-// ==========================================
-// CONTACT FORM
-// ==========================================
-const ContactForm = {
-  init() {
-    if (!DOM.contactForm) return;
-    DOM.contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      this.handleSubmit();
-    });
-    DOM.contactForm.querySelectorAll(".form-input").forEach((inp) =>
-      inp.addEventListener("input", () => {
-        if (inp.classList.contains("error")) this.clearError(inp);
-      }),
-    );
-  },
-  showError(field, msg) {
-    if (!field) return;
-    field.classList.add("error");
-    const es = field.parentElement
-      ? field.parentElement.querySelector(".form-error")
-      : null;
-    if (es) {
-      es.textContent = msg;
-      es.style.opacity = "1";
-    }
-  },
-  clearError(field) {
-    if (!field) return;
-    field.classList.remove("error");
-    const es = field.parentElement
-      ? field.parentElement.querySelector(".form-error")
-      : null;
-    if (es) {
-      es.textContent = "";
-      es.style.opacity = "0";
-    }
-  },
-  handleSubmit() {
-    let valid = true;
-    DOM.contactForm.querySelectorAll(".form-input").forEach((inp) => {
-      if (!inp.value.trim()) {
-        this.showError(inp, "Required");
-        valid = false;
-      }
-    });
-    if (!valid) return;
-    if (DOM.formSuccess) {
-      DOM.formSuccess.classList.add("visible");
-      setTimeout(() => DOM.formSuccess.classList.remove("visible"), 4000);
-    }
-    DOM.contactForm.reset();
   },
 };
 
@@ -570,13 +399,12 @@ const ContactForm = {
 // ==========================================
 const ThemeManager = {
   init() {
-    const saved = (() => {
-      try {
-        return localStorage.getItem("portfolio-theme");
-      } catch (e) {
-        return null;
-      }
-    })();
+    let saved = null;
+    try {
+      saved = localStorage.getItem("portfolio-theme");
+    } catch (e) {
+      saved = null;
+    }
     Utils.setTheme(saved || "dark");
   },
 };
@@ -616,9 +444,7 @@ const ProjectGitMenus = {
     });
 
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".project-git-wrapper")) {
-        closeAll();
-      }
+      if (!e.target.closest(".project-git-wrapper")) closeAll();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -637,9 +463,8 @@ function init() {
   AboutTabs.init();
   ProjectsFilter.init();
   ProjectGitMenus.init();
-  ContactForm.init();
+  SpotlightCards.init();
   ScrollReveal.init();
-  Cursor.init();
   Preloader.init();
 }
 
@@ -647,7 +472,6 @@ document.addEventListener("DOMContentLoaded", init);
 window.addEventListener(
   "resize",
   Utils.debounce(() => {
-    Skills.reset();
     ScrollReveal.refresh();
   }, 250),
 );
